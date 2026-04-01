@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/patrickmay/**)",
+      "Bash(find '/Users/patrickmay/Library/Mobile Documents' -type d -name *Cheez* -o -type d -name *cheez*)",
+      "Bash(find '/Users/patrickmay/Library/Mobile Documents/com~apple~CloudDocs/Cheez/Cheezy site/src/' -type f \\\\\\(-name *.jsx -o -name *.js -o -name *.css \\\\\\))",
+      "Bash(grep -E \"\\\\.jsx?$\")",
+      "Bash(npm run:*)",
+      "Bash(npx vite:*)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\(''''scripts'''',{}\\)\\)\")",
+      "Bash(open http://localhost:3000)"
+    ]
+  }
+}
