@@ -7,9 +7,13 @@ import EventsCalendar from '@/components/EventsCalendar'
 import BarGallery from '@/components/BarGallery'
 import MenuSection from '@/components/MenuSection'
 import LocationFooter from '@/components/LocationFooter'
+import PasswordGate from '@/components/PasswordGate'
+import ProtectedRoute from '@/components/ProtectedRoute'
 import { Toaster } from '@/components/ui/toaster'
 import { initEmailJS } from '@/lib/emailjs'
 import AdminPage from '@/pages/AdminPage'
+import AdminLogin from '@/pages/AdminLogin'
+import AdminDashboard from '@/pages/AdminDashboard'
 import InventoryPage from '@/pages/InventoryPage'
 
 initEmailJS()
@@ -57,9 +61,20 @@ export default function App() {
       </Helmet>
 
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="/admin/inventory" element={<InventoryPage />} />
+        <Route path="/" element={<PasswordGate><HomePage /></PasswordGate>} />
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route
+          path="/admin/dashboard"
+          element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>}
+        />
+        <Route
+          path="/admin/manage"
+          element={<ProtectedRoute><AdminPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/admin/inventory"
+          element={<ProtectedRoute><InventoryPage /></ProtectedRoute>}
+        />
       </Routes>
 
       <Toaster />
