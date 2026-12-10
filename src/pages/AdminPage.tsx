@@ -23,6 +23,7 @@ export default function AdminPage() {
     category: 'pizza' as MenuItem['category'],
     description: '',
     price: '',
+    price_large: '',
   })
 
   useEffect(() => {
@@ -84,7 +85,15 @@ export default function AdminPage() {
 
     const { data, error } = await supabase
       .from('menu_items')
-      .insert([{ ...newMenuItem, price: parseFloat(newMenuItem.price) }])
+      .insert([
+        {
+          name: newMenuItem.name,
+          category: newMenuItem.category,
+          description: newMenuItem.description || null,
+          price: parseFloat(newMenuItem.price),
+          price_large: newMenuItem.price_large ? parseFloat(newMenuItem.price_large) : null,
+        },
+      ])
       .select()
     if (error) {
       toast({ title: 'Error adding menu item', description: error.message, variant: 'destructive' })
@@ -92,7 +101,7 @@ export default function AdminPage() {
     }
     if (data) {
       setMenuItems([...menuItems, ...data])
-      setNewMenuItem({ name: '', category: 'pizza', description: '', price: '' })
+      setNewMenuItem({ name: '', category: 'pizza', description: '', price: '', price_large: '' })
       toast({ title: 'Menu item added!' })
     }
   }
@@ -305,7 +314,7 @@ export default function AdminPage() {
                   />
                 </div>
                 <div>
-                  <Label className="text-orange-200">Price</Label>
+                  <Label className="text-orange-200">Price (or small price)</Label>
                   <input
                     required
                     type="number"
@@ -314,7 +323,19 @@ export default function AdminPage() {
                     value={newMenuItem.price}
                     onChange={(e) => setNewMenuItem({ ...newMenuItem, price: e.target.value })}
                     className="w-full px-4 py-2 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-orange-500 focus:outline-none mt-1"
-                    placeholder="14.99"
+                    placeholder="6"
+                  />
+                </div>
+                <div>
+                  <Label className="text-orange-200">Large price (leave blank if one size)</Label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={newMenuItem.price_large}
+                    onChange={(e) => setNewMenuItem({ ...newMenuItem, price_large: e.target.value })}
+                    className="w-full px-4 py-2 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-orange-500 focus:outline-none mt-1"
+                    placeholder="10"
                   />
                 </div>
               </div>
@@ -348,7 +369,10 @@ export default function AdminPage() {
                         <span className="text-yellow-400 font-bold">{item.name}</span>
                         {item.description && <span className="text-gray-400 text-sm ml-2">- {item.description}</span>}
                       </div>
-                      <span className="text-red-400 font-bold">${parseFloat(String(item.price)).toFixed(2)}</span>
+                      <span className="text-red-400 font-bold">
+                        ${parseFloat(String(item.price)).toFixed(2)}
+                        {item.price_large != null && ` / $${parseFloat(String(item.price_large)).toFixed(2)}`}
+                      </span>
                       <Button
                         variant="ghost"
                         onClick={() => deleteMenuItem(item.id)}

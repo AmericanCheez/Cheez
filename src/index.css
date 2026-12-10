@@ -45,14 +45,14 @@
   width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0e27;
+  background: #0d0d10;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #ff4444, #ff8c42);
+  background: linear-gradient(to bottom, #e4382a, #ffc81f);
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #ff6b6b, #ffa500);
+  background: linear-gradient(to bottom, #f04a3c, #ffd54d);
 }
 
 /* Neon Glow Utilities */

@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Lock } from 'lucide-react'
+import AdminFonts from '@/components/AdminFonts'
 
 const STORAGE_KEY = 'cheez-site-unlocked'
 const SITE_PASSWORD = import.meta.env.VITE_SITE_PASSWORD
@@ -30,6 +31,7 @@ export default function PasswordGate({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[#0a0e27] flex items-center justify-center px-4 relative overflow-hidden">
+      <AdminFonts />
       {/* Background glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-red-500/10 blur-[120px]" />
