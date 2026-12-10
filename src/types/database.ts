@@ -12,18 +12,10 @@ export interface MenuItem {
   category: 'pizza' | 'specialty' | 'garlic_knots' | 'toppings'
   name: string
   description: string | null
+  /** The only price, or the small price when price_large is set. */
   price: number
-  created_at: string
-}
-
-export interface MerchItem {
-  id: string
-  title: string
-  subtitle: string
-  image_url: string
-  price: number
-  sizes: string[]
-  in_stock: boolean
+  /** Large size price. Null for single-size items like garlic knots. */
+  price_large?: number | null
   created_at: string
 }
 
@@ -40,22 +32,4 @@ export interface InventoryItem {
   notes: string | null
   created_at: string
   updated_at: string
-}
-
-export interface GroupedMenuItems {
-  pizza: MenuItem[]
-  specialty: MenuItem[]
-  garlic_knots: MenuItem[]
-  toppings: MenuItem[]
-}
-
-export interface OrderForm {
-  name: string
-  email: string
-  size: string
-  quantity: number
-}
-
-export interface MerchOrder extends OrderForm {
-  shirtDesign: string
 }
